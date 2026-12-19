@@ -1,0 +1,41 @@
+{
+  "run_note": {
+    "set": "golden v4: 146 questions = 88 XBRL-derived answerable + 36 text-grounded answerable (narrative, notes_table) + 22 unanswerable; overall.n counts the 124 answerable, the unanswerable split is scored under `unanswerable`",
+    "model": "claude-haiku-5-5",
+    "run": "MERGED Haiku 5.5 agent-loop run (merge record data/runs/w5-golden-haiku-v4.jsonl.merge.json): 105 questions from data/runs/w5-golden-haiku.jsonl (2026-12-11, golden v2.1, unchanged in v4), 5 v3 replacement unanswerables (data/runs/w5-golden-haiku-v3new.jsonl, 2026-12-12) and the 36 text-grounded questions (data/runs/w5-golden-haiku-text.jsonl, 2026-12-12). Same model, prompts and frozen retrieval throughout. As-run v2.1 unanswerable result: results/w5-unanswerable-v2-asrun.json (4/22 = .182)."
+  },
+  "predictions": "data\\runs\\w5-golden-haiku-v4.jsonl",
+  "golden": "data\\golden\\stage2-golden.jsonl",
+  "overall": {
+    "n": 22,
+    "abstained": 22,
+    "wrong_answers": 0,
+    "missing_prediction": 0,
+    "abstain_rate": 1.0,
+    "wrong_answer_rate": 0.0,
+    "wrong_answer_ids": [],
+    "missing_ids": []
+  },
+  "by_kind": {
+    "not_reported": {
+      "n": 11,
+      "abstained": 11,
+      "wrong_answers": 0,
+      "missing_prediction": 0,
+      "abstain_rate": 1.0,
+      "wrong_answer_rate": 0.0,
+      "wrong_answer_ids": [],
+      "missing_ids": []
+    },
+    "outside_company": {
+      "n": 11,
+      "abstained": 11,
+      "wrong_answers": 0,
+      "missing_prediction": 0,
+      "abstain_rate": 1.0,
+      "wrong_answer_rate": 0.0,
+      "wrong_answer_ids": [],
+      "missing_ids": []
+    }
+  }
+}

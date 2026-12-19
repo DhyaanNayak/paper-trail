@@ -1,0 +1,48 @@
+[project]
+name = "filings-analyst"
+version = "0.1.0"
+description = "Paper Trail: question answering over SEC filings with cited pages and tool-computed figures, evaluated on FinanceBench"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "pypdf==6.1.3",
+    "cryptography==46.0.3",
+    "anthropic==2.14.0",
+    "fastembed==0.9.1",
+    "numpy==2.5.4",
+    "docling>=2.154.0",
+    "psycopg[binary]>=3.2,<4",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.10"]  # scripts/make_readme_plots.py only
+
+[project.scripts]
+fa-eval = "filings_analyst.eval.cli:main"
+fa-rag = "filings_analyst.rag.cli:main"
+fa-budget = "filings_analyst.budget:main"
+fa-edgar = "filings_analyst.edgar:main"
+fa-gate = "filings_analyst.gate:main"
+fa-xbrl = "filings_analyst.xbrl.cli:main"
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.14.10"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/filings_analyst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["pg: needs a live Postgres (FA_PG_DSN); skipped when unset"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

@@ -1,0 +1,1555 @@
+{
+ "note": "Final build (agent-v4 definition field, live review block with the Haiku verification call), Sonnet 5.5, frozen retrieval, token cap 150K. Partial run when n < 150: see 'scope'. Flag metrics as in review-flags.json; 'flags_live' = needs_careful_check as the run wrote it. Baseline = the headline run on the same questions.",
+ "predictions": "data\\runs\\review-sonnet-all.jsonl",
+ "scope": {
+  "dev": 75,
+  "test": 75
+ },
+ "n": 150,
+ "verify": {
+  "answered": 147,
+  "verified_from_cache": 0,
+  "verified_live": 147,
+  "live_cost_usd": 0.029767655,
+  "live_cost_per_answer": 0.00020250105442176872,
+  "cost_usd_direct_price": 0.0,
+  "cost_per_answer_direct_price": null,
+  "input_tokens_mean": null
+ },
+ "definition": {
+  "answered_derived": 71,
+  "with_definition": 71,
+  "questions_with_definition_retry": 5
+ },
+ "flags_live_equal_recomputed": 150,
+ "readings": {
+  "default": {
+   "threeway": {
+    "dev": {
+     "n": 75,
+     "correct": 53,
+     "abstained": 0,
+     "wrong": 22,
+     "accuracy": 0.7066666666666667,
+     "confident_wrong_rate": 0.29333333333333333,
+     "wrong_among_answered": 0.29333333333333333,
+     "wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00521",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00799",
+      "financebench_id_00807",
+      "financebench_id_01009",
+      "financebench_id_01079",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01484",
+      "financebench_id_01902",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02416",
+      "financebench_id_03282",
+      "financebench_id_04672",
+      "financebench_id_04854",
+      "financebench_id_07661"
+     ],
+     "abstained_ids": []
+    },
+    "test": {
+     "n": 75,
+     "correct": 53,
+     "abstained": 3,
+     "wrong": 19,
+     "accuracy": 0.7066666666666667,
+     "confident_wrong_rate": 0.25333333333333335,
+     "wrong_among_answered": 0.2638888888888889,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00438",
+      "financebench_id_00499",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00603",
+      "financebench_id_00651",
+      "financebench_id_00711",
+      "financebench_id_00723",
+      "financebench_id_00822",
+      "financebench_id_01077",
+      "financebench_id_01346",
+      "financebench_id_02119",
+      "financebench_id_02419",
+      "financebench_id_04171",
+      "financebench_id_04980",
+      "financebench_id_05718"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00790",
+      "financebench_id_00956"
+     ]
+    },
+    "all_run": {
+     "n": 150,
+     "correct": 106,
+     "abstained": 3,
+     "wrong": 41,
+     "accuracy": 0.7066666666666667,
+     "confident_wrong_rate": 0.2733333333333333,
+     "wrong_among_answered": 0.2789115646258503,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00438",
+      "financebench_id_00499",
+      "financebench_id_00521",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00603",
+      "financebench_id_00651",
+      "financebench_id_00711",
+      "financebench_id_00723",
+      "financebench_id_00799",
+      "financebench_id_00807",
+      "financebench_id_00822",
+      "financebench_id_01009",
+      "financebench_id_01077",
+      "financebench_id_01079",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01346",
+      "financebench_id_01484",
+      "financebench_id_01902",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02119",
+      "financebench_id_02416",
+      "financebench_id_02419",
+      "financebench_id_03282",
+      "financebench_id_04171",
+      "financebench_id_04672",
+      "financebench_id_04854",
+      "financebench_id_04980",
+      "financebench_id_05718",
+      "financebench_id_07661"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00790",
+      "financebench_id_00956"
+     ]
+    }
+   },
+   "baseline_threeway": {
+    "dev": {
+     "n": 75,
+     "correct": 50,
+     "abstained": 2,
+     "wrong": 23,
+     "accuracy": 0.6666666666666666,
+     "confident_wrong_rate": 0.30666666666666664,
+     "wrong_among_answered": 0.3150684931506849,
+     "wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00299",
+      "financebench_id_00460",
+      "financebench_id_00521",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00684",
+      "financebench_id_00807",
+      "financebench_id_00917",
+      "financebench_id_01009",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01865",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02416",
+      "financebench_id_03282",
+      "financebench_id_04672",
+      "financebench_id_04854",
+      "financebench_id_07661"
+     ],
+     "abstained_ids": [
+      "financebench_id_00669",
+      "financebench_id_01079"
+     ]
+    },
+    "test": {
+     "n": 75,
+     "correct": 56,
+     "abstained": 2,
+     "wrong": 17,
+     "accuracy": 0.7466666666666667,
+     "confident_wrong_rate": 0.22666666666666666,
+     "wrong_among_answered": 0.2328767123287671,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00382",
+      "financebench_id_00494",
+      "financebench_id_00499",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00651",
+      "financebench_id_00711",
+      "financebench_id_00790",
+      "financebench_id_00822",
+      "financebench_id_02119",
+      "financebench_id_02419",
+      "financebench_id_04171",
+      "financebench_id_04980",
+      "financebench_id_05718"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00476"
+     ]
+    },
+    "all_run": {
+     "n": 150,
+     "correct": 106,
+     "abstained": 4,
+     "wrong": 40,
+     "accuracy": 0.7066666666666667,
+     "confident_wrong_rate": 0.26666666666666666,
+     "wrong_among_answered": 0.273972602739726,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00299",
+      "financebench_id_00382",
+      "financebench_id_00460",
+      "financebench_id_00494",
+      "financebench_id_00499",
+      "financebench_id_00521",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00651",
+      "financebench_id_00684",
+      "financebench_id_00711",
+      "financebench_id_00790",
+      "financebench_id_00807",
+      "financebench_id_00822",
+      "financebench_id_00917",
+      "financebench_id_01009",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01865",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02119",
+      "financebench_id_02416",
+      "financebench_id_02419",
+      "financebench_id_03282",
+      "financebench_id_04171",
+      "financebench_id_04672",
+      "financebench_id_04854",
+      "financebench_id_04980",
+      "financebench_id_05718",
+      "financebench_id_07661"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00476",
+      "financebench_id_00669",
+      "financebench_id_01079"
+     ]
+    }
+   },
+   "paired_vs_baseline": {
+    "dev": {
+     "gained": [
+      "financebench_id_00299",
+      "financebench_id_00460",
+      "financebench_id_00669",
+      "financebench_id_00684",
+      "financebench_id_00917",
+      "financebench_id_01865"
+     ],
+     "lost": [
+      "financebench_id_00799",
+      "financebench_id_01484",
+      "financebench_id_01902"
+     ]
+    },
+    "test": {
+     "gained": [
+      "financebench_id_00382",
+      "financebench_id_00476",
+      "financebench_id_00494"
+     ],
+     "lost": [
+      "financebench_id_00438",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_00956",
+      "financebench_id_01077",
+      "financebench_id_01346"
+     ]
+    },
+    "all_run": {
+     "gained": [
+      "financebench_id_00299",
+      "financebench_id_00382",
+      "financebench_id_00460",
+      "financebench_id_00476",
+      "financebench_id_00494",
+      "financebench_id_00669",
+      "financebench_id_00684",
+      "financebench_id_00917",
+      "financebench_id_01865"
+     ],
+     "lost": [
+      "financebench_id_00438",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_00799",
+      "financebench_id_00956",
+      "financebench_id_01077",
+      "financebench_id_01346",
+      "financebench_id_01484",
+      "financebench_id_01902"
+     ]
+    }
+   },
+   "flags_live": {
+    "dev": {
+     "n": 75,
+     "flagged": 27,
+     "flag_rate": 0.36,
+     "not_correct": 22,
+     "not_correct_flagged": 14,
+     "share_not_correct_flagged": 0.6363636363636364,
+     "wrong_answers": 22,
+     "share_wrong_answers_flagged": 0.6363636363636364,
+     "unflagged": 48,
+     "unflagged_correct": 40,
+     "accuracy_unflagged": 0.8333333333333334,
+     "accuracy_flagged": 0.48148148148148145,
+     "unflagged_wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00799",
+      "financebench_id_01484",
+      "financebench_id_01902",
+      "financebench_id_03282",
+      "financebench_id_04672",
+      "financebench_id_04854",
+      "financebench_id_07661"
+     ]
+    },
+    "test": {
+     "n": 75,
+     "flagged": 26,
+     "flag_rate": 0.3466666666666667,
+     "not_correct": 22,
+     "not_correct_flagged": 14,
+     "share_not_correct_flagged": 0.6363636363636364,
+     "wrong_answers": 19,
+     "share_wrong_answers_flagged": 0.5789473684210527,
+     "unflagged": 49,
+     "unflagged_correct": 41,
+     "accuracy_unflagged": 0.8367346938775511,
+     "accuracy_flagged": 0.46153846153846156,
+     "unflagged_wrong_ids": [
+      "financebench_id_00222",
+      "financebench_id_00438",
+      "financebench_id_00566",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_01346",
+      "financebench_id_04171",
+      "financebench_id_05718"
+     ]
+    },
+    "all_run": {
+     "n": 150,
+     "flagged": 53,
+     "flag_rate": 0.35333333333333333,
+     "not_correct": 44,
+     "not_correct_flagged": 28,
+     "share_not_correct_flagged": 0.6363636363636364,
+     "wrong_answers": 41,
+     "share_wrong_answers_flagged": 0.6097560975609756,
+     "unflagged": 97,
+     "unflagged_correct": 81,
+     "accuracy_unflagged": 0.8350515463917526,
+     "accuracy_flagged": 0.4716981132075472,
+     "unflagged_wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00222",
+      "financebench_id_00438",
+      "financebench_id_00566",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_00799",
+      "financebench_id_01346",
+      "financebench_id_01484",
+      "financebench_id_01902",
+      "financebench_id_03282",
+      "financebench_id_04171",
+      "financebench_id_04672",
+      "financebench_id_04854",
+      "financebench_id_05718",
+      "financebench_id_07661"
+     ]
+    }
+   },
+   "operating_points": {
+    "code_only": {
+     "dev": {
+      "n": 75,
+      "flagged": 16,
+      "flag_rate": 0.21333333333333335,
+      "not_correct": 22,
+      "not_correct_flagged": 11,
+      "share_not_correct_flagged": 0.5,
+      "wrong_answers": 22,
+      "share_wrong_answers_flagged": 0.5,
+      "unflagged": 59,
+      "unflagged_correct": 48,
+      "accuracy_unflagged": 0.8135593220338984,
+      "accuracy_flagged": 0.3125,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00601",
+       "financebench_id_00799",
+       "financebench_id_01226",
+       "financebench_id_01328",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_03282",
+       "financebench_id_04672",
+       "financebench_id_04854",
+       "financebench_id_07661"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 20,
+      "flag_rate": 0.26666666666666666,
+      "not_correct": 22,
+      "not_correct_flagged": 10,
+      "share_not_correct_flagged": 0.45454545454545453,
+      "wrong_answers": 19,
+      "share_wrong_answers_flagged": 0.3684210526315789,
+      "unflagged": 55,
+      "unflagged_correct": 43,
+      "accuracy_unflagged": 0.7818181818181819,
+      "accuracy_flagged": 0.5,
+      "unflagged_wrong_ids": [
+       "financebench_id_00005",
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00499",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00651",
+       "financebench_id_00723",
+       "financebench_id_01346",
+       "financebench_id_04171",
+       "financebench_id_04980",
+       "financebench_id_05718"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 36,
+      "flag_rate": 0.24,
+      "not_correct": 44,
+      "not_correct_flagged": 21,
+      "share_not_correct_flagged": 0.4772727272727273,
+      "wrong_answers": 41,
+      "share_wrong_answers_flagged": 0.43902439024390244,
+      "unflagged": 114,
+      "unflagged_correct": 91,
+      "accuracy_unflagged": 0.7982456140350878,
+      "accuracy_flagged": 0.4166666666666667,
+      "unflagged_wrong_ids": [
+       "financebench_id_00005",
+       "financebench_id_00080",
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00499",
+       "financebench_id_00566",
+       "financebench_id_00601",
+       "financebench_id_00603",
+       "financebench_id_00651",
+       "financebench_id_00723",
+       "financebench_id_00799",
+       "financebench_id_01226",
+       "financebench_id_01328",
+       "financebench_id_01346",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_03282",
+       "financebench_id_04171",
+       "financebench_id_04672",
+       "financebench_id_04854",
+       "financebench_id_04980",
+       "financebench_id_05718",
+       "financebench_id_07661"
+      ]
+     }
+    },
+    "with_verifier": {
+     "dev": {
+      "n": 75,
+      "flagged": 27,
+      "flag_rate": 0.36,
+      "not_correct": 22,
+      "not_correct_flagged": 14,
+      "share_not_correct_flagged": 0.6363636363636364,
+      "wrong_answers": 22,
+      "share_wrong_answers_flagged": 0.6363636363636364,
+      "unflagged": 48,
+      "unflagged_correct": 40,
+      "accuracy_unflagged": 0.8333333333333334,
+      "accuracy_flagged": 0.48148148148148145,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00799",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_03282",
+       "financebench_id_04672",
+       "financebench_id_04854",
+       "financebench_id_07661"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 26,
+      "flag_rate": 0.3466666666666667,
+      "not_correct": 22,
+      "not_correct_flagged": 14,
+      "share_not_correct_flagged": 0.6363636363636364,
+      "wrong_answers": 19,
+      "share_wrong_answers_flagged": 0.5789473684210527,
+      "unflagged": 49,
+      "unflagged_correct": 41,
+      "accuracy_unflagged": 0.8367346938775511,
+      "accuracy_flagged": 0.46153846153846156,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723",
+       "financebench_id_01346",
+       "financebench_id_04171",
+       "financebench_id_05718"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 53,
+      "flag_rate": 0.35333333333333333,
+      "not_correct": 44,
+      "not_correct_flagged": 28,
+      "share_not_correct_flagged": 0.6363636363636364,
+      "wrong_answers": 41,
+      "share_wrong_answers_flagged": 0.6097560975609756,
+      "unflagged": 97,
+      "unflagged_correct": 81,
+      "accuracy_unflagged": 0.8350515463917526,
+      "accuracy_flagged": 0.4716981132075472,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723",
+       "financebench_id_00799",
+       "financebench_id_01346",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_03282",
+       "financebench_id_04171",
+       "financebench_id_04672",
+       "financebench_id_04854",
+       "financebench_id_05718",
+       "financebench_id_07661"
+      ]
+     }
+    },
+    "broad": {
+     "dev": {
+      "n": 75,
+      "flagged": 53,
+      "flag_rate": 0.7066666666666667,
+      "not_correct": 22,
+      "not_correct_flagged": 17,
+      "share_not_correct_flagged": 0.7727272727272727,
+      "wrong_answers": 22,
+      "share_wrong_answers_flagged": 0.7727272727272727,
+      "unflagged": 22,
+      "unflagged_correct": 17,
+      "accuracy_unflagged": 0.7727272727272727,
+      "accuracy_flagged": 0.6792452830188679,
+      "unflagged_wrong_ids": [
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_03282",
+       "financebench_id_04672",
+       "financebench_id_07661"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 55,
+      "flag_rate": 0.7333333333333333,
+      "not_correct": 22,
+      "not_correct_flagged": 19,
+      "share_not_correct_flagged": 0.8636363636363636,
+      "wrong_answers": 19,
+      "share_wrong_answers_flagged": 0.8421052631578947,
+      "unflagged": 20,
+      "unflagged_correct": 17,
+      "accuracy_unflagged": 0.85,
+      "accuracy_flagged": 0.6545454545454545,
+      "unflagged_wrong_ids": [
+       "financebench_id_00603",
+       "financebench_id_04171",
+       "financebench_id_05718"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 108,
+      "flag_rate": 0.72,
+      "not_correct": 44,
+      "not_correct_flagged": 36,
+      "share_not_correct_flagged": 0.8181818181818182,
+      "wrong_answers": 41,
+      "share_wrong_answers_flagged": 0.8048780487804879,
+      "unflagged": 42,
+      "unflagged_correct": 34,
+      "accuracy_unflagged": 0.8095238095238095,
+      "accuracy_flagged": 0.6666666666666666,
+      "unflagged_wrong_ids": [
+       "financebench_id_00603",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_03282",
+       "financebench_id_04171",
+       "financebench_id_04672",
+       "financebench_id_05718",
+       "financebench_id_07661"
+      ]
+     }
+    },
+    "widest": {
+     "dev": {
+      "n": 75,
+      "flagged": 50,
+      "flag_rate": 0.6666666666666666,
+      "not_correct": 22,
+      "not_correct_flagged": 21,
+      "share_not_correct_flagged": 0.9545454545454546,
+      "wrong_answers": 22,
+      "share_wrong_answers_flagged": 0.9545454545454546,
+      "unflagged": 25,
+      "unflagged_correct": 24,
+      "accuracy_unflagged": 0.96,
+      "accuracy_flagged": 0.58,
+      "unflagged_wrong_ids": [
+       "financebench_id_01902"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 50,
+      "flag_rate": 0.6666666666666666,
+      "not_correct": 22,
+      "not_correct_flagged": 18,
+      "share_not_correct_flagged": 0.8181818181818182,
+      "wrong_answers": 19,
+      "share_wrong_answers_flagged": 0.7894736842105263,
+      "unflagged": 25,
+      "unflagged_correct": 21,
+      "accuracy_unflagged": 0.84,
+      "accuracy_flagged": 0.64,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 100,
+      "flag_rate": 0.6666666666666666,
+      "not_correct": 44,
+      "not_correct_flagged": 39,
+      "share_not_correct_flagged": 0.8863636363636364,
+      "wrong_answers": 41,
+      "share_wrong_answers_flagged": 0.8780487804878049,
+      "unflagged": 50,
+      "unflagged_correct": 45,
+      "accuracy_unflagged": 0.9,
+      "accuracy_flagged": 0.61,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723",
+       "financebench_id_01902"
+      ]
+     }
+    },
+    "verifier_only": {
+     "dev": {
+      "n": 75,
+      "flagged": 19,
+      "flag_rate": 0.25333333333333335,
+      "not_correct": 22,
+      "not_correct_flagged": 9,
+      "share_not_correct_flagged": 0.4090909090909091,
+      "wrong_answers": 22,
+      "share_wrong_answers_flagged": 0.4090909090909091,
+      "unflagged": 56,
+      "unflagged_correct": 43,
+      "accuracy_unflagged": 0.7678571428571429,
+      "accuracy_flagged": 0.5263157894736842,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00585",
+       "financebench_id_00799",
+       "financebench_id_00807",
+       "financebench_id_01107",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_01930",
+       "financebench_id_02416",
+       "financebench_id_03282",
+       "financebench_id_04672",
+       "financebench_id_04854",
+       "financebench_id_07661"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 12,
+      "flag_rate": 0.16,
+      "not_correct": 22,
+      "not_correct_flagged": 9,
+      "share_not_correct_flagged": 0.4090909090909091,
+      "wrong_answers": 19,
+      "share_wrong_answers_flagged": 0.3157894736842105,
+      "unflagged": 63,
+      "unflagged_correct": 50,
+      "accuracy_unflagged": 0.7936507936507936,
+      "accuracy_flagged": 0.25,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00283",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00711",
+       "financebench_id_00723",
+       "financebench_id_00822",
+       "financebench_id_01346",
+       "financebench_id_02119",
+       "financebench_id_02419",
+       "financebench_id_04171",
+       "financebench_id_05718"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 31,
+      "flag_rate": 0.20666666666666667,
+      "not_correct": 44,
+      "not_correct_flagged": 18,
+      "share_not_correct_flagged": 0.4090909090909091,
+      "wrong_answers": 41,
+      "share_wrong_answers_flagged": 0.36585365853658536,
+      "unflagged": 119,
+      "unflagged_correct": 93,
+      "accuracy_unflagged": 0.7815126050420168,
+      "accuracy_flagged": 0.41935483870967744,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00222",
+       "financebench_id_00283",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00585",
+       "financebench_id_00603",
+       "financebench_id_00711",
+       "financebench_id_00723",
+       "financebench_id_00799",
+       "financebench_id_00807",
+       "financebench_id_00822",
+       "financebench_id_01107",
+       "financebench_id_01346",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_01930",
+       "financebench_id_02119",
+       "financebench_id_02416",
+       "financebench_id_02419",
+       "financebench_id_03282",
+       "financebench_id_04171",
+       "financebench_id_04672",
+       "financebench_id_04854",
+       "financebench_id_05718",
+       "financebench_id_07661"
+      ]
+     }
+    }
+   }
+  },
+  "lenient": {
+   "threeway": {
+    "dev": {
+     "n": 75,
+     "correct": 57,
+     "abstained": 0,
+     "wrong": 18,
+     "accuracy": 0.76,
+     "confident_wrong_rate": 0.24,
+     "wrong_among_answered": 0.24,
+     "wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00521",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00799",
+      "financebench_id_00807",
+      "financebench_id_01009",
+      "financebench_id_01079",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01484",
+      "financebench_id_01902",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02416"
+     ],
+     "abstained_ids": []
+    },
+    "test": {
+     "n": 75,
+     "correct": 56,
+     "abstained": 3,
+     "wrong": 16,
+     "accuracy": 0.7466666666666667,
+     "confident_wrong_rate": 0.21333333333333335,
+     "wrong_among_answered": 0.2222222222222222,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00438",
+      "financebench_id_00499",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00603",
+      "financebench_id_00651",
+      "financebench_id_00711",
+      "financebench_id_00723",
+      "financebench_id_00822",
+      "financebench_id_01077",
+      "financebench_id_01346",
+      "financebench_id_02119",
+      "financebench_id_02419"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00790",
+      "financebench_id_00956"
+     ]
+    },
+    "all_run": {
+     "n": 150,
+     "correct": 113,
+     "abstained": 3,
+     "wrong": 34,
+     "accuracy": 0.7533333333333333,
+     "confident_wrong_rate": 0.22666666666666666,
+     "wrong_among_answered": 0.23129251700680273,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00438",
+      "financebench_id_00499",
+      "financebench_id_00521",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00603",
+      "financebench_id_00651",
+      "financebench_id_00711",
+      "financebench_id_00723",
+      "financebench_id_00799",
+      "financebench_id_00807",
+      "financebench_id_00822",
+      "financebench_id_01009",
+      "financebench_id_01077",
+      "financebench_id_01079",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01346",
+      "financebench_id_01484",
+      "financebench_id_01902",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02119",
+      "financebench_id_02416",
+      "financebench_id_02419"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00790",
+      "financebench_id_00956"
+     ]
+    }
+   },
+   "baseline_threeway": {
+    "dev": {
+     "n": 75,
+     "correct": 57,
+     "abstained": 2,
+     "wrong": 16,
+     "accuracy": 0.76,
+     "confident_wrong_rate": 0.21333333333333335,
+     "wrong_among_answered": 0.2191780821917808,
+     "wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00460",
+      "financebench_id_00521",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00807",
+      "financebench_id_00917",
+      "financebench_id_01009",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02416"
+     ],
+     "abstained_ids": [
+      "financebench_id_00669",
+      "financebench_id_01079"
+     ]
+    },
+    "test": {
+     "n": 75,
+     "correct": 61,
+     "abstained": 2,
+     "wrong": 12,
+     "accuracy": 0.8133333333333334,
+     "confident_wrong_rate": 0.16,
+     "wrong_among_answered": 0.1643835616438356,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00499",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00651",
+      "financebench_id_00711",
+      "financebench_id_00790",
+      "financebench_id_00822",
+      "financebench_id_02119",
+      "financebench_id_02419"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00476"
+     ]
+    },
+    "all_run": {
+     "n": 150,
+     "correct": 118,
+     "abstained": 4,
+     "wrong": 28,
+     "accuracy": 0.7866666666666666,
+     "confident_wrong_rate": 0.18666666666666668,
+     "wrong_among_answered": 0.1917808219178082,
+     "wrong_ids": [
+      "financebench_id_00005",
+      "financebench_id_00080",
+      "financebench_id_00215",
+      "financebench_id_00216",
+      "financebench_id_00222",
+      "financebench_id_00283",
+      "financebench_id_00460",
+      "financebench_id_00499",
+      "financebench_id_00521",
+      "financebench_id_00540",
+      "financebench_id_00566",
+      "financebench_id_00585",
+      "financebench_id_00601",
+      "financebench_id_00651",
+      "financebench_id_00711",
+      "financebench_id_00790",
+      "financebench_id_00807",
+      "financebench_id_00822",
+      "financebench_id_00917",
+      "financebench_id_01009",
+      "financebench_id_01107",
+      "financebench_id_01226",
+      "financebench_id_01328",
+      "financebench_id_01911",
+      "financebench_id_01930",
+      "financebench_id_02119",
+      "financebench_id_02416",
+      "financebench_id_02419"
+     ],
+     "abstained_ids": [
+      "financebench_id_00206",
+      "financebench_id_00476",
+      "financebench_id_00669",
+      "financebench_id_01079"
+     ]
+    }
+   },
+   "paired_vs_baseline": {
+    "dev": {
+     "gained": [
+      "financebench_id_00460",
+      "financebench_id_00669",
+      "financebench_id_00917"
+     ],
+     "lost": [
+      "financebench_id_00799",
+      "financebench_id_01484",
+      "financebench_id_01902"
+     ]
+    },
+    "test": {
+     "gained": [
+      "financebench_id_00476"
+     ],
+     "lost": [
+      "financebench_id_00438",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_00956",
+      "financebench_id_01077",
+      "financebench_id_01346"
+     ]
+    },
+    "all_run": {
+     "gained": [
+      "financebench_id_00460",
+      "financebench_id_00476",
+      "financebench_id_00669",
+      "financebench_id_00917"
+     ],
+     "lost": [
+      "financebench_id_00438",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_00799",
+      "financebench_id_00956",
+      "financebench_id_01077",
+      "financebench_id_01346",
+      "financebench_id_01484",
+      "financebench_id_01902"
+     ]
+    }
+   },
+   "flags_live": {
+    "dev": {
+     "n": 75,
+     "flagged": 27,
+     "flag_rate": 0.36,
+     "not_correct": 18,
+     "not_correct_flagged": 14,
+     "share_not_correct_flagged": 0.7777777777777778,
+     "wrong_answers": 18,
+     "share_wrong_answers_flagged": 0.7777777777777778,
+     "unflagged": 48,
+     "unflagged_correct": 44,
+     "accuracy_unflagged": 0.9166666666666666,
+     "accuracy_flagged": 0.48148148148148145,
+     "unflagged_wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00799",
+      "financebench_id_01484",
+      "financebench_id_01902"
+     ]
+    },
+    "test": {
+     "n": 75,
+     "flagged": 26,
+     "flag_rate": 0.3466666666666667,
+     "not_correct": 19,
+     "not_correct_flagged": 13,
+     "share_not_correct_flagged": 0.6842105263157895,
+     "wrong_answers": 16,
+     "share_wrong_answers_flagged": 0.625,
+     "unflagged": 49,
+     "unflagged_correct": 43,
+     "accuracy_unflagged": 0.8775510204081632,
+     "accuracy_flagged": 0.5,
+     "unflagged_wrong_ids": [
+      "financebench_id_00222",
+      "financebench_id_00438",
+      "financebench_id_00566",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_01346"
+     ]
+    },
+    "all_run": {
+     "n": 150,
+     "flagged": 53,
+     "flag_rate": 0.35333333333333333,
+     "not_correct": 37,
+     "not_correct_flagged": 27,
+     "share_not_correct_flagged": 0.7297297297297297,
+     "wrong_answers": 34,
+     "share_wrong_answers_flagged": 0.7058823529411765,
+     "unflagged": 97,
+     "unflagged_correct": 87,
+     "accuracy_unflagged": 0.8969072164948454,
+     "accuracy_flagged": 0.49056603773584906,
+     "unflagged_wrong_ids": [
+      "financebench_id_00080",
+      "financebench_id_00222",
+      "financebench_id_00438",
+      "financebench_id_00566",
+      "financebench_id_00603",
+      "financebench_id_00723",
+      "financebench_id_00799",
+      "financebench_id_01346",
+      "financebench_id_01484",
+      "financebench_id_01902"
+     ]
+    }
+   },
+   "operating_points": {
+    "code_only": {
+     "dev": {
+      "n": 75,
+      "flagged": 16,
+      "flag_rate": 0.21333333333333335,
+      "not_correct": 18,
+      "not_correct_flagged": 11,
+      "share_not_correct_flagged": 0.6111111111111112,
+      "wrong_answers": 18,
+      "share_wrong_answers_flagged": 0.6111111111111112,
+      "unflagged": 59,
+      "unflagged_correct": 52,
+      "accuracy_unflagged": 0.8813559322033898,
+      "accuracy_flagged": 0.3125,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00601",
+       "financebench_id_00799",
+       "financebench_id_01226",
+       "financebench_id_01328",
+       "financebench_id_01484",
+       "financebench_id_01902"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 20,
+      "flag_rate": 0.26666666666666666,
+      "not_correct": 19,
+      "not_correct_flagged": 10,
+      "share_not_correct_flagged": 0.5263157894736842,
+      "wrong_answers": 16,
+      "share_wrong_answers_flagged": 0.4375,
+      "unflagged": 55,
+      "unflagged_correct": 46,
+      "accuracy_unflagged": 0.8363636363636363,
+      "accuracy_flagged": 0.5,
+      "unflagged_wrong_ids": [
+       "financebench_id_00005",
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00499",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00651",
+       "financebench_id_00723",
+       "financebench_id_01346"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 36,
+      "flag_rate": 0.24,
+      "not_correct": 37,
+      "not_correct_flagged": 21,
+      "share_not_correct_flagged": 0.5675675675675675,
+      "wrong_answers": 34,
+      "share_wrong_answers_flagged": 0.5294117647058824,
+      "unflagged": 114,
+      "unflagged_correct": 98,
+      "accuracy_unflagged": 0.8596491228070176,
+      "accuracy_flagged": 0.4166666666666667,
+      "unflagged_wrong_ids": [
+       "financebench_id_00005",
+       "financebench_id_00080",
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00499",
+       "financebench_id_00566",
+       "financebench_id_00601",
+       "financebench_id_00603",
+       "financebench_id_00651",
+       "financebench_id_00723",
+       "financebench_id_00799",
+       "financebench_id_01226",
+       "financebench_id_01328",
+       "financebench_id_01346",
+       "financebench_id_01484",
+       "financebench_id_01902"
+      ]
+     }
+    },
+    "with_verifier": {
+     "dev": {
+      "n": 75,
+      "flagged": 27,
+      "flag_rate": 0.36,
+      "not_correct": 18,
+      "not_correct_flagged": 14,
+      "share_not_correct_flagged": 0.7777777777777778,
+      "wrong_answers": 18,
+      "share_wrong_answers_flagged": 0.7777777777777778,
+      "unflagged": 48,
+      "unflagged_correct": 44,
+      "accuracy_unflagged": 0.9166666666666666,
+      "accuracy_flagged": 0.48148148148148145,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00799",
+       "financebench_id_01484",
+       "financebench_id_01902"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 26,
+      "flag_rate": 0.3466666666666667,
+      "not_correct": 19,
+      "not_correct_flagged": 13,
+      "share_not_correct_flagged": 0.6842105263157895,
+      "wrong_answers": 16,
+      "share_wrong_answers_flagged": 0.625,
+      "unflagged": 49,
+      "unflagged_correct": 43,
+      "accuracy_unflagged": 0.8775510204081632,
+      "accuracy_flagged": 0.5,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723",
+       "financebench_id_01346"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 53,
+      "flag_rate": 0.35333333333333333,
+      "not_correct": 37,
+      "not_correct_flagged": 27,
+      "share_not_correct_flagged": 0.7297297297297297,
+      "wrong_answers": 34,
+      "share_wrong_answers_flagged": 0.7058823529411765,
+      "unflagged": 97,
+      "unflagged_correct": 87,
+      "accuracy_unflagged": 0.8969072164948454,
+      "accuracy_flagged": 0.49056603773584906,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00222",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723",
+       "financebench_id_00799",
+       "financebench_id_01346",
+       "financebench_id_01484",
+       "financebench_id_01902"
+      ]
+     }
+    },
+    "broad": {
+     "dev": {
+      "n": 75,
+      "flagged": 53,
+      "flag_rate": 0.7066666666666667,
+      "not_correct": 18,
+      "not_correct_flagged": 16,
+      "share_not_correct_flagged": 0.8888888888888888,
+      "wrong_answers": 18,
+      "share_wrong_answers_flagged": 0.8888888888888888,
+      "unflagged": 22,
+      "unflagged_correct": 20,
+      "accuracy_unflagged": 0.9090909090909091,
+      "accuracy_flagged": 0.6981132075471698,
+      "unflagged_wrong_ids": [
+       "financebench_id_01484",
+       "financebench_id_01902"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 55,
+      "flag_rate": 0.7333333333333333,
+      "not_correct": 19,
+      "not_correct_flagged": 18,
+      "share_not_correct_flagged": 0.9473684210526315,
+      "wrong_answers": 16,
+      "share_wrong_answers_flagged": 0.9375,
+      "unflagged": 20,
+      "unflagged_correct": 19,
+      "accuracy_unflagged": 0.95,
+      "accuracy_flagged": 0.6727272727272727,
+      "unflagged_wrong_ids": [
+       "financebench_id_00603"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 108,
+      "flag_rate": 0.72,
+      "not_correct": 37,
+      "not_correct_flagged": 34,
+      "share_not_correct_flagged": 0.918918918918919,
+      "wrong_answers": 34,
+      "share_wrong_answers_flagged": 0.9117647058823529,
+      "unflagged": 42,
+      "unflagged_correct": 39,
+      "accuracy_unflagged": 0.9285714285714286,
+      "accuracy_flagged": 0.6851851851851852,
+      "unflagged_wrong_ids": [
+       "financebench_id_00603",
+       "financebench_id_01484",
+       "financebench_id_01902"
+      ]
+     }
+    },
+    "widest": {
+     "dev": {
+      "n": 75,
+      "flagged": 50,
+      "flag_rate": 0.6666666666666666,
+      "not_correct": 18,
+      "not_correct_flagged": 17,
+      "share_not_correct_flagged": 0.9444444444444444,
+      "wrong_answers": 18,
+      "share_wrong_answers_flagged": 0.9444444444444444,
+      "unflagged": 25,
+      "unflagged_correct": 24,
+      "accuracy_unflagged": 0.96,
+      "accuracy_flagged": 0.66,
+      "unflagged_wrong_ids": [
+       "financebench_id_01902"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 50,
+      "flag_rate": 0.6666666666666666,
+      "not_correct": 19,
+      "not_correct_flagged": 15,
+      "share_not_correct_flagged": 0.7894736842105263,
+      "wrong_answers": 16,
+      "share_wrong_answers_flagged": 0.75,
+      "unflagged": 25,
+      "unflagged_correct": 21,
+      "accuracy_unflagged": 0.84,
+      "accuracy_flagged": 0.7,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 100,
+      "flag_rate": 0.6666666666666666,
+      "not_correct": 37,
+      "not_correct_flagged": 32,
+      "share_not_correct_flagged": 0.8648648648648649,
+      "wrong_answers": 34,
+      "share_wrong_answers_flagged": 0.8529411764705882,
+      "unflagged": 50,
+      "unflagged_correct": 45,
+      "accuracy_unflagged": 0.9,
+      "accuracy_flagged": 0.68,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00723",
+       "financebench_id_01902"
+      ]
+     }
+    },
+    "verifier_only": {
+     "dev": {
+      "n": 75,
+      "flagged": 19,
+      "flag_rate": 0.25333333333333335,
+      "not_correct": 18,
+      "not_correct_flagged": 9,
+      "share_not_correct_flagged": 0.5,
+      "wrong_answers": 18,
+      "share_wrong_answers_flagged": 0.5,
+      "unflagged": 56,
+      "unflagged_correct": 47,
+      "accuracy_unflagged": 0.8392857142857143,
+      "accuracy_flagged": 0.5263157894736842,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00585",
+       "financebench_id_00799",
+       "financebench_id_00807",
+       "financebench_id_01107",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_01930",
+       "financebench_id_02416"
+      ]
+     },
+     "test": {
+      "n": 75,
+      "flagged": 12,
+      "flag_rate": 0.16,
+      "not_correct": 19,
+      "not_correct_flagged": 8,
+      "share_not_correct_flagged": 0.42105263157894735,
+      "wrong_answers": 16,
+      "share_wrong_answers_flagged": 0.3125,
+      "unflagged": 63,
+      "unflagged_correct": 52,
+      "accuracy_unflagged": 0.8253968253968254,
+      "accuracy_flagged": 0.3333333333333333,
+      "unflagged_wrong_ids": [
+       "financebench_id_00222",
+       "financebench_id_00283",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00603",
+       "financebench_id_00711",
+       "financebench_id_00723",
+       "financebench_id_00822",
+       "financebench_id_01346",
+       "financebench_id_02119",
+       "financebench_id_02419"
+      ]
+     },
+     "all_run": {
+      "n": 150,
+      "flagged": 31,
+      "flag_rate": 0.20666666666666667,
+      "not_correct": 37,
+      "not_correct_flagged": 17,
+      "share_not_correct_flagged": 0.4594594594594595,
+      "wrong_answers": 34,
+      "share_wrong_answers_flagged": 0.4117647058823529,
+      "unflagged": 119,
+      "unflagged_correct": 99,
+      "accuracy_unflagged": 0.8319327731092437,
+      "accuracy_flagged": 0.45161290322580644,
+      "unflagged_wrong_ids": [
+       "financebench_id_00080",
+       "financebench_id_00222",
+       "financebench_id_00283",
+       "financebench_id_00438",
+       "financebench_id_00566",
+       "financebench_id_00585",
+       "financebench_id_00603",
+       "financebench_id_00711",
+       "financebench_id_00723",
+       "financebench_id_00799",
+       "financebench_id_00807",
+       "financebench_id_00822",
+       "financebench_id_01107",
+       "financebench_id_01346",
+       "financebench_id_01484",
+       "financebench_id_01902",
+       "financebench_id_01930",
+       "financebench_id_02119",
+       "financebench_id_02416",
+       "financebench_id_02419"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "budget_cases": {
+  "financebench_id_01079": {
+   "outcome": "answered",
+   "steps": 1,
+   "tokens": 13001,
+   "scored": "wrong"
+  },
+  "financebench_id_00476": {
+   "outcome": "answered",
+   "steps": 6,
+   "tokens": 115618,
+   "scored": "correct"
+  },
+  "financebench_id_00669": {
+   "outcome": "answered",
+   "steps": 6,
+   "tokens": 113659,
+   "scored": "correct"
+  },
+  "financebench_id_00206": {
+   "outcome": "abstained",
+   "steps": 1,
+   "tokens": 13620,
+   "scored": "abstained"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+# Test suite on every push and pull request. No secrets and no data/: FinanceBench data and EDGAR downloads are never
+# in the repository, the Anthropic key is never needed (the SDK is mocked), live checks (FA_LIVE_INJECTION) and
+# Postgres tests (FA_PG_DSN) skip themselves. Week 7 gate: tests/test_permissions.py and tests/test_injection.py.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: uv.lock
+
+      - name: Install locked offline test environment
+        run: |
+          python -m pip install uv==0.11.24
+          uv sync --frozen --extra plot
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Lint
+        run: ruff check src tests scripts
+
+      - name: No data or secrets in the checkout
+        run: |
+          test ! -e data
+          test ! -e .env
+          if [ ! -f scripts/export_public.py ]; then
+            test ! -e results/spend.jsonl
+            test ! -e .claude
+            test ! -e docs/build-plan.md
+            test ! -e data/runs
+          fi
+
+      - name: Test suite (live checks skipped)
+        run: python -m pytest -q -p no:cacheprovider
+
+      - name: Rebuild charts from recorded scores and compare with published images
+        run: |
+          python scripts/make_readme_plots.py --out "$RUNNER_TEMP/plots"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from PIL import Image, ImageChops, ImageStat
+          for path in Path("results/plots/readme").glob("*.png"):
+              saved = Image.open(path).convert("RGB")
+              rebuilt = Image.open(Path(os.environ["RUNNER_TEMP"]) / "plots" / path.name).convert("RGB")
+              assert saved.size == rebuilt.size, path
+              # Allow small differences in font anti-aliasing across platforms.
+              assert max(ImageStat.Stat(ImageChops.difference(saved, rebuilt)).mean) < 1.0, path
+          PY
+
+      - name: Week 7 gate tests (permissions, injection)
+        run: python -m pytest -q -p no:cacheprovider tests/test_permissions.py tests/test_injection.py

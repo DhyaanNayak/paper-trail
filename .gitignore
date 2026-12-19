@@ -1,0 +1,24 @@
+.env
+.env.*
+__pycache__/
+.venv/
+.venv-visual/
+data/
+
+# personal weekly findings notes
+findings/
+data/xbrl/
+
+# planning, handoff and process material (kept locally, not published)
+docs/build-plan.md
+docs/week-*-plan.md
+.claude/
+transfer/
+.dragonfleet/
+
+# intermediate result files nothing cites
+results/w5-agent-loop-cost.json
+results/w5-sonnet-check-golden.json
+results/w5-sonnet-check-unanswerable.json
+results/w5-unanswerable-v2-asrun.json
+results/w5-xbrl.json

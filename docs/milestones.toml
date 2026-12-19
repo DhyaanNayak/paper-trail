@@ -1,0 +1,410 @@
+# Milestone criteria. Status is computed from these checks by `python -m filings_analyst.gate`.
+# Changes to this file and to docs/signoffs.jsonl are made by the repo owner only.
+
+[[check]]
+id = "w1-oracle-recall"
+week = 1
+requirement = "The scoring harness reaches recall at 10 of 1.0 when given the gold evidence pages."
+type = "metric"
+file = "results/oracle.json"
+path = "overall.recall_at_10"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "w1-oracle-numeric"
+week = 1
+requirement = "The scoring harness grades every numeric gold answer correct when given the gold answers."
+type = "metric"
+file = "results/oracle.json"
+path = "overall.accuracy_numeric"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "w1-baseline-recall-recorded"
+week = 1
+requirement = "Baseline recall recorded (week 1 exit check)."
+type = "metric"
+file = "results/baseline-naive.json"
+path = "overall.recall_at_10"
+op = "exists"
+
+[[check]]
+id = "w1-baseline-accuracy-recorded"
+week = 1
+requirement = "Baseline accuracy recorded for every question (week 1 exit check)."
+type = "metric"
+file = "results/baseline-naive.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w1-baseline-full-set"
+week = 1
+requirement = "The baseline is scored on all 150 FinanceBench public questions."
+type = "metric"
+file = "results/baseline-naive.json"
+path = "overall.n"
+op = "=="
+value = 150
+
+[[check]]
+id = "w1-cost-per-question"
+week = 1
+requirement = "Cost per question measured (week 1 work)."
+type = "metric"
+file = "results/baseline-naive.json"
+path = "overall.mean_cost_usd"
+op = ">"
+value = 0
+
+[[check]]
+id = "w1-edgar-fetcher"
+week = 1
+requirement = "EDGAR fetcher built (week 1 work)."
+type = "tests"
+paths = ["tests/test_edgar.py"]
+
+[[check]]
+id = "w1-spend-cap-code"
+week = 1
+requirement = "Each run checks its dry-run cost estimate against the remaining budget before it starts."
+type = "tests"
+paths = ["tests/test_budget.py"]
+
+[[check]]
+id = "w1-console-spend-limit"
+week = 1
+requirement = "$50 spend limit set on the Console organization"
+type = "signoff"
+
+[[check]]
+id = "w1-judge-hand-labels"
+week = 1
+requirement = "50 free-text answers labelled by a person and judge agreement reported"
+type = "signoff"
+
+[[check]]
+id = "w1-sources-confirmed"
+week = 1
+requirement = "each paper claim and source link in the plan confirmed from a full read"
+type = "signoff"
+
+[[check]]
+id = "w1-targets-fixed"
+week = 1
+requirement = "Success targets are fixed from the measured baseline, not left as proposals."
+type = "text_present"
+file = "docs/report.md"
+text = "Fixed on 2026-11-29 from the week 1 baseline"
+
+[[check]]
+id = "w1-budget-measured"
+week = 1
+requirement = "The budget estimate is replaced with measured numbers."
+type = "text_present"
+file = "docs/report.md"
+text = "Project ledger total (`results/spend.jsonl`)"
+
+[[check]]
+id = "w2-section-parsing"
+week = 2
+requirement = "Ablation row for section-aware parsing (week 2 exit check)."
+type = "metric"
+file = "results/w2-section-parsing.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w2-section-parsing-n"
+week = 2
+requirement = "The section-aware parsing row is scored on all 150 questions."
+type = "metric"
+file = "results/w2-section-parsing.json"
+path = "overall.n"
+op = "=="
+value = 150
+
+[[check]]
+id = "w2-table-chunks"
+week = 2
+requirement = "Ablation row for table chunks (week 2 exit check)."
+type = "metric"
+file = "results/w2-table-chunks.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w2-table-chunks-n"
+week = 2
+requirement = "The table chunks row is scored on all 150 questions."
+type = "metric"
+file = "results/w2-table-chunks.json"
+path = "overall.n"
+op = "=="
+value = 150
+
+[[check]]
+id = "w2-template-context"
+week = 2
+requirement = "Ablation row for template context lines (week 2 exit check)."
+type = "metric"
+file = "results/w2-template-context.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w2-template-context-n"
+week = 2
+requirement = "The template context lines row is scored on all 150 questions."
+type = "metric"
+file = "results/w2-template-context.json"
+path = "overall.n"
+op = "=="
+value = 150
+
+[[check]]
+id = "w2-llm-context-ablation"
+week = 2
+requirement = "Ablation row for llm context-line ablation (week 2 exit check)."
+type = "metric"
+file = "results/w2-llm-context-ablation.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w2-llm-context-ablation-n"
+week = 2
+requirement = "The llm context-line ablation row is scored on all 150 questions."
+type = "metric"
+file = "results/w2-llm-context-ablation.json"
+path = "overall.n"
+op = "=="
+value = 150
+
+[[check]]
+id = "w3-recall-target"
+week = 3
+requirement = "Recall at 10 reaches the target, or the gap is explained (target: at least 90%)."
+type = "metric"
+file = "results/w3-hybrid-rerank.json"
+path = "overall.recall_at_10"
+op = ">="
+value = 0.9
+waiver = true
+
+[[check]]
+id = "w3-sonnet-check-1"
+week = 3
+requirement = "Sonnet check run 1 recorded."
+type = "metric"
+file = "results/w3-sonnet-check.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w3-reranker-tests"
+week = 3
+requirement = "Reranker built and tested (week 3 work)."
+type = "tests"
+paths = ["tests/test_rerank.py"]
+
+[[check]]
+id = "w4-numeric-tool-calls"
+week = 4
+requirement = "Every numeric answer shows a tool call in its trace."
+type = "metric"
+file = "results/w4-numeric-path.json"
+path = "overall.numeric_tool_call_rate"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "w4-xbrl-tests"
+week = 4
+requirement = "XBRL facts and the get_fact and calc tools are tested (week 4 work)."
+type = "tests"
+paths = ["tests/test_xbrl.py"]
+
+[[check]]
+id = "w5-no-model-arithmetic"
+week = 5
+requirement = "No numeric answer is model arithmetic passed through the calculator (calc audit classes C2 + D = 0)."
+type = "metric"
+file = "results/w5-xbrl-v3.json"
+path = "overall.model_computed_numeric"
+op = "=="
+value = 0
+
+[[check]]
+id = "w5-golden-scored"
+week = 5
+requirement = "Held-out golden set scored (week 5 exit check)."
+type = "metric"
+file = "results/w5-golden.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w5-golden-size"
+week = 5
+requirement = "The golden set has about 100 questions (at least 100 scored)."
+type = "metric"
+file = "results/w5-golden.json"
+path = "overall.n"
+op = ">="
+value = 100
+
+[[check]]
+id = "w5-golden-hand-checked"
+week = 5
+requirement = "golden-set questions checked by hand"
+type = "signoff"
+
+[[check]]
+id = "w5-unanswerable"
+week = 5
+requirement = "Wrong answers given when the evidence is absent: under 5% of unanswerable questions."
+type = "metric"
+file = "results/w5-unanswerable.json"
+path = "overall.wrong_answer_rate"
+op = "<"
+value = 0.05
+
+[[check]]
+id = "w5-sonnet-check-2"
+week = 5
+requirement = "Sonnet check run 2 recorded."
+type = "metric"
+file = "results/w5-sonnet-check.json"
+path = "overall.accuracy_all"
+op = "exists"
+
+[[check]]
+id = "w6-visual-results"
+week = 6
+requirement = "A results table for the visual retrieval experiment (week 6 exit check)."
+type = "tracked"
+path = "results/w6-visual.json"
+
+[[check]]
+id = "w6-keep-or-drop"
+week = 6
+requirement = "decision to keep or drop visual retrieval"
+type = "signoff"
+
+[[check]]
+id = "w7-permission-tests"
+week = 7
+requirement = "Permission tests pass: no cross-tenant chunk is ever returned."
+type = "tests"
+paths = ["tests/test_permissions.py"]
+
+[[check]]
+id = "w7-injection-tests"
+week = 7
+requirement = "Injection tests pass: the answer ignores instructions seeded in filings."
+type = "tests"
+paths = ["tests/test_injection.py"]
+
+[[check]]
+id = "w8-report"
+week = 8
+requirement = "Report published in the repository (week 8 exit check)."
+type = "tracked"
+path = "docs/report.md"
+
+[[check]]
+id = "w8-ablation-table"
+week = 8
+requirement = "Full ablation table, one row per stage."
+type = "tracked"
+path = "results/w8-ablation.json"
+
+[[check]]
+id = "w8-accuracy-gain"
+week = 8
+requirement = "Answer accuracy on FinanceBench at least 20 points above the naive baseline."
+type = "metric_delta"
+file_a = "results/w8-headline.json"
+file_b = "results/baseline-naive.json"
+path = "overall.accuracy_all"
+op = ">="
+value = 0.2
+
+[[check]]
+id = "w8-recall"
+week = 8
+requirement = "Evidence-page recall at 10 on FinanceBench at least 90%."
+type = "metric"
+file = "results/w8-headline.json"
+path = "overall.recall_at_10"
+op = ">="
+value = 0.9
+
+[[check]]
+id = "w8-golden-gap"
+week = 8
+requirement = "Golden-set accuracy within 10 points of the FinanceBench score."
+type = "metric_delta"
+file_a = "results/w8-golden.json"
+file_b = "results/w8-headline.json"
+path = "overall.accuracy_all"
+op = "<="
+value = 0.1
+abs = true
+
+[[check]]
+id = "w8-latency"
+week = 8
+requirement = "Median latency, single-hop question, under 6 seconds."
+type = "metric"
+file = "results/w8-latency.json"
+path = "overall.median_latency_s"
+op = "<"
+value = 6
+
+[[check]]
+id = "w8-calculator"
+week = 8
+requirement = "Numeric answers computed by the calculator tool, not the model: 100%."
+type = "metric"
+file = "results/w8-headline.json"
+path = "overall.numeric_tool_call_rate"
+op = "=="
+value = 1.0
+
+[[check]]
+id = "w8-no-model-arithmetic"
+week = 8
+requirement = "No model-computed numbers in valid numeric answers (calc audit C2 + D == 0)."
+type = "metric"
+file = "results/w8-headline.json"
+path = "overall.model_computed_numeric"
+op = "=="
+value = 0
+
+[[check]]
+id = "w8-cost-reported"
+week = 8
+requirement = "Cost per question, agentic path, measured and reported."
+type = "metric"
+file = "results/w8-headline.json"
+path = "overall.mean_cost_usd"
+op = ">"
+value = 0
+
+[[check]]
+id = "w8-spend"
+week = 8
+requirement = "Total Claude API spend for the project at most $50."
+type = "ledger"
+file = "results/spend.jsonl"
+value = 50
+
+[[check]]
+id = "w8-billing-cycle"
+week = 8
+requirement = "week 8 run falls inside one billing cycle"
+type = "signoff"

@@ -1,0 +1,1405 @@
+{
+ "note": "Week 8 ablation. FinanceBench public set, 150 questions (dev 75 / test 75, docs/splits/financebench-dev-test.json). accuracy = strict accuracy over all questions (abstentions count wrong); numeric_accuracy over the 52 numeric-gradable questions; recall_at_10 = evidence-page recall over the first 10 distinct retrieved pages (agent rows: initial retrieval first, then searched pages); cost = mean answer cost per question in USD (judge excluded; single-pass rows used the Batches API at half price, tool and agent rows direct calls); latency = median per question as measured in that run (single-pass batch rows: not measured). Week 1-3 rows reuse committed result files; only their dev/test splits were recomputed (no API calls). Rows were not all run on the same day; run-to-run noise on the agent loop is about 2 questions per 75.",
+ "generated": "2026-12-12",
+ "rows": [
+  {
+   "id": "w1-naive",
+   "stage": "week 1 baseline",
+   "model": "claude-haiku-5-5",
+   "config": "fixed 1500-char chunks, dense bge-small, no filter, k=10, single pass (Batches)",
+   "decision": "baseline",
+   "all": {
+    "n": 150,
+    "accuracy": 0.36,
+    "numeric_accuracy": 0.4423,
+    "n_numeric": 52,
+    "recall_at_10": 0.4167,
+    "abstained": 67
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.32,
+    "numeric_accuracy": 0.3846,
+    "n_numeric": 26,
+    "recall_at_10": 0.3867,
+    "abstained": 35
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4,
+    "numeric_accuracy": 0.5,
+    "n_numeric": 26,
+    "recall_at_10": 0.4467,
+    "abstained": 32
+   },
+   "cost_per_question_usd": 0.000351,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/baseline-naive.json",
+   "splits_from": "data/runs/w8-rescore/naive-k10.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/naive-k10.jsonl",
+    "judgments": "data/runs/rag/naive-k10.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 27,
+     "accuracy": 0.36,
+     "numeric_accuracy": 0.5
+    },
+    "test": {
+     "n": 75,
+     "correct": 32,
+     "accuracy": 0.4267,
+     "numeric_accuracy": 0.5769
+    },
+    "all": {
+     "n": 150,
+     "correct": 59,
+     "accuracy": 0.3933,
+     "numeric_accuracy": 0.5385
+    }
+   }
+  },
+  {
+   "id": "w1-filter",
+   "stage": "query filter (week 1 diagnostic)",
+   "model": "claude-haiku-5-5",
+   "config": "naive chunks + company/year filter, single pass",
+   "decision": "kept (filter)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.42,
+    "numeric_accuracy": 0.5769,
+    "n_numeric": 52,
+    "recall_at_10": 0.5333,
+    "abstained": 55
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.3867,
+    "numeric_accuracy": 0.5385,
+    "n_numeric": 26,
+    "recall_at_10": 0.48,
+    "abstained": 28
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4533,
+    "numeric_accuracy": 0.6154,
+    "n_numeric": 26,
+    "recall_at_10": 0.5867,
+    "abstained": 27
+   },
+   "cost_per_question_usd": 0.000356,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/filter-company-year.json",
+   "splits_from": "data/runs/w8-rescore/dense-cy-k10.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/dense-cy-k10.jsonl",
+    "judgments": "data/runs/rag/dense-cy-k10.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 31,
+     "accuracy": 0.4133,
+     "numeric_accuracy": 0.6154
+    },
+    "test": {
+     "n": 75,
+     "correct": 37,
+     "accuracy": 0.4933,
+     "numeric_accuracy": 0.7308
+    },
+    "all": {
+     "n": 150,
+     "correct": 68,
+     "accuracy": 0.4533,
+     "numeric_accuracy": 0.6731
+    }
+   }
+  },
+  {
+   "id": "w2-section",
+   "stage": "parse: section-aware",
+   "model": "claude-haiku-5-5",
+   "config": "Docling section-aware chunks, single pass",
+   "decision": "kept as base for later chunkers",
+   "all": {
+    "n": 150,
+    "accuracy": 0.3533,
+    "numeric_accuracy": 0.4038,
+    "n_numeric": 52,
+    "recall_at_10": 0.47,
+    "abstained": 72
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.2667,
+    "numeric_accuracy": 0.2692,
+    "n_numeric": 26,
+    "recall_at_10": 0.44,
+    "abstained": 39
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.44,
+    "numeric_accuracy": 0.5385,
+    "n_numeric": 26,
+    "recall_at_10": 0.5,
+    "abstained": 33
+   },
+   "cost_per_question_usd": 0.000286,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/w2-section-parsing.json",
+   "splits_from": "data/runs/w8-rescore/w2-section.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w2-section.jsonl",
+    "judgments": "data/runs/rag/w2-section.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 23,
+     "accuracy": 0.3067,
+     "numeric_accuracy": 0.3846
+    },
+    "test": {
+     "n": 75,
+     "correct": 35,
+     "accuracy": 0.4667,
+     "numeric_accuracy": 0.6154
+    },
+    "all": {
+     "n": 150,
+     "correct": 58,
+     "accuracy": 0.3867,
+     "numeric_accuracy": 0.5
+    }
+   }
+  },
+  {
+   "id": "w2-tables",
+   "stage": "chunk: table chunks",
+   "model": "claude-haiku-5-5",
+   "config": "section chunks + whole-table chunks, single pass",
+   "decision": "superseded by template",
+   "all": {
+    "n": 150,
+    "accuracy": 0.2533,
+    "numeric_accuracy": 0.1731,
+    "n_numeric": 52,
+    "recall_at_10": 0.36,
+    "abstained": 88
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.24,
+    "numeric_accuracy": 0.1923,
+    "n_numeric": 26,
+    "recall_at_10": 0.3467,
+    "abstained": 45
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.2667,
+    "numeric_accuracy": 0.1538,
+    "n_numeric": 26,
+    "recall_at_10": 0.3733,
+    "abstained": 43
+   },
+   "cost_per_question_usd": 0.000549,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/w2-table-chunks.json",
+   "splits_from": "data/runs/w8-rescore/w2-tables.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w2-tables.jsonl",
+    "judgments": "data/runs/rag/w2-tables.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 20,
+     "accuracy": 0.2667,
+     "numeric_accuracy": 0.2692
+    },
+    "test": {
+     "n": 75,
+     "correct": 21,
+     "accuracy": 0.28,
+     "numeric_accuracy": 0.1923
+    },
+    "all": {
+     "n": 150,
+     "correct": 41,
+     "accuracy": 0.2733,
+     "numeric_accuracy": 0.2308
+    }
+   }
+  },
+  {
+   "id": "w2-template",
+   "stage": "context line: template",
+   "model": "claude-haiku-5-5",
+   "config": "template context line per chunk, single pass",
+   "decision": "kept (frozen chunker)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.4333,
+    "numeric_accuracy": 0.4615,
+    "n_numeric": 52,
+    "recall_at_10": 0.4922,
+    "abstained": 56
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.4133,
+    "numeric_accuracy": 0.3846,
+    "n_numeric": 26,
+    "recall_at_10": 0.48,
+    "abstained": 31
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4533,
+    "numeric_accuracy": 0.5385,
+    "n_numeric": 26,
+    "recall_at_10": 0.5044,
+    "abstained": 25
+   },
+   "cost_per_question_usd": 0.000582,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/w2-template-context.json",
+   "splits_from": "data/runs/w8-rescore/w2-template.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w2-template.jsonl",
+    "judgments": "data/runs/rag/w2-template.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 33,
+     "accuracy": 0.44,
+     "numeric_accuracy": 0.4615
+    },
+    "test": {
+     "n": 75,
+     "correct": 36,
+     "accuracy": 0.48,
+     "numeric_accuracy": 0.6154
+    },
+    "all": {
+     "n": 150,
+     "correct": 69,
+     "accuracy": 0.46,
+     "numeric_accuracy": 0.5385
+    }
+   }
+  },
+  {
+   "id": "w2-llm",
+   "stage": "context line: LLM (ablation)",
+   "model": "claude-haiku-5-5",
+   "config": "LLM-written context line per chunk, single pass",
+   "decision": "dropped (no gain over template, costs API)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.4333,
+    "numeric_accuracy": 0.4231,
+    "n_numeric": 52,
+    "recall_at_10": 0.4933,
+    "abstained": 50
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.3733,
+    "numeric_accuracy": 0.3462,
+    "n_numeric": 26,
+    "recall_at_10": 0.4667,
+    "abstained": 28
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4933,
+    "numeric_accuracy": 0.5,
+    "n_numeric": 26,
+    "recall_at_10": 0.52,
+    "abstained": 22
+   },
+   "cost_per_question_usd": 0.00057,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/w2-llm-context-ablation.json",
+   "splits_from": "data/runs/w8-rescore/w2-llm.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w2-llm.jsonl",
+    "judgments": "data/runs/rag/w2-llm.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 29,
+     "accuracy": 0.3867,
+     "numeric_accuracy": 0.3846
+    },
+    "test": {
+     "n": 75,
+     "correct": 38,
+     "accuracy": 0.5067,
+     "numeric_accuracy": 0.5385
+    },
+    "all": {
+     "n": 150,
+     "correct": 67,
+     "accuracy": 0.4467,
+     "numeric_accuracy": 0.4615
+    }
+   }
+  },
+  {
+   "id": "w3-frozen",
+   "stage": "hybrid search + rerank (frozen week-3 retrieval)",
+   "model": "claude-haiku-5-5",
+   "config": "template chunks min-chars 300, dense (hybrid tested, dense kept), company-year-type filter, bge-reranker-base depth 50, k=10, single pass",
+   "decision": "kept (frozen retrieval)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.4467,
+    "numeric_accuracy": 0.4423,
+    "n_numeric": 52,
+    "recall_at_10": 0.6133,
+    "abstained": 42
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.4,
+    "numeric_accuracy": 0.3846,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 21
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4933,
+    "numeric_accuracy": 0.5,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 21
+   },
+   "cost_per_question_usd": 0.000763,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/w3-hybrid-rerank.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w3-hybrid-rerank.jsonl",
+    "judgments": "data/runs/rag/w3-hybrid-rerank.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 33,
+     "accuracy": 0.44,
+     "numeric_accuracy": 0.5
+    },
+    "test": {
+     "n": 75,
+     "correct": 39,
+     "accuracy": 0.52,
+     "numeric_accuracy": 0.5769
+    },
+    "all": {
+     "n": 150,
+     "correct": 72,
+     "accuracy": 0.48,
+     "numeric_accuracy": 0.5385
+    }
+   }
+  },
+  {
+   "id": "w4-numeric",
+   "stage": "numeric path (week 4)",
+   "model": "claude-haiku-5-5",
+   "config": "frozen retrieval + get_fact/calc tools, numeric-v2",
+   "decision": "superseded by v3",
+   "all": {
+    "n": 150,
+    "accuracy": 0.5,
+    "numeric_accuracy": 0.5385,
+    "n_numeric": 52,
+    "recall_at_10": 0.6133,
+    "abstained": 43
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.5067,
+    "numeric_accuracy": 0.6154,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 22
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4933,
+    "numeric_accuracy": 0.4615,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 21
+   },
+   "cost_per_question_usd": 0.001414,
+   "median_latency_s": 4.72,
+   "numeric_tool_call_rate": 1.0,
+   "model_computed_numeric": 0,
+   "source": "results/w4-numeric-path.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w4-numeric.jsonl",
+    "judgments": "data/runs/rag/w4-numeric.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 41,
+     "accuracy": 0.5467,
+     "numeric_accuracy": 0.7308
+    },
+    "test": {
+     "n": 75,
+     "correct": 40,
+     "accuracy": 0.5333,
+     "numeric_accuracy": 0.5769
+    },
+    "all": {
+     "n": 150,
+     "correct": 81,
+     "accuracy": 0.54,
+     "numeric_accuracy": 0.6538
+    }
+   }
+  },
+  {
+   "id": "w5-calc-only",
+   "stage": "numeric path, calc only (ablation)",
+   "model": "claude-haiku-5-5",
+   "config": "frozen retrieval + calc, no get_fact (XBRL off)",
+   "decision": "dropped (XBRL kept)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.4533,
+    "numeric_accuracy": 0.4808,
+    "n_numeric": 52,
+    "recall_at_10": 0.6133,
+    "abstained": 48
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.4133,
+    "numeric_accuracy": 0.4231,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 26
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4933,
+    "numeric_accuracy": 0.5385,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 22
+   },
+   "cost_per_question_usd": 0.001082,
+   "median_latency_s": 3.08,
+   "numeric_tool_call_rate": 1.0,
+   "model_computed_numeric": 1,
+   "source": "results/w5-calc-only.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w5-calc-only.jsonl",
+    "judgments": "data/runs/rag/w5-calc-only.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 35,
+     "accuracy": 0.4667,
+     "numeric_accuracy": 0.5769
+    },
+    "test": {
+     "n": 75,
+     "correct": 39,
+     "accuracy": 0.52,
+     "numeric_accuracy": 0.6154
+    },
+    "all": {
+     "n": 150,
+     "correct": 74,
+     "accuracy": 0.4933,
+     "numeric_accuracy": 0.5962
+    }
+   }
+  },
+  {
+   "id": "w5-numeric",
+   "stage": "numeric path (week 5, v3)",
+   "model": "claude-haiku-5-5",
+   "config": "frozen retrieval + get_fact/calc, numeric-v3",
+   "decision": "superseded by agent loop",
+   "all": {
+    "n": 150,
+    "accuracy": 0.6067,
+    "numeric_accuracy": 0.8077,
+    "n_numeric": 52,
+    "recall_at_10": 0.6133,
+    "abstained": 20
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.6133,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 9
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.6,
+    "numeric_accuracy": 0.7692,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 11
+   },
+   "cost_per_question_usd": 0.001277,
+   "median_latency_s": 3.94,
+   "numeric_tool_call_rate": 1.0,
+   "model_computed_numeric": 0,
+   "source": "results/w5-xbrl-v3.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w5-xbrl-v3.jsonl",
+    "judgments": "data/runs/rag/w5-xbrl-v3.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 50,
+     "accuracy": 0.6667,
+     "numeric_accuracy": 1.0
+    },
+    "test": {
+     "n": 75,
+     "correct": 48,
+     "accuracy": 0.64,
+     "numeric_accuracy": 0.8846
+    },
+    "all": {
+     "n": 150,
+     "correct": 98,
+     "accuracy": 0.6533,
+     "numeric_accuracy": 0.9423
+    }
+   }
+  },
+  {
+   "id": "w5-agent",
+   "stage": "agent loop, frozen retrieval",
+   "model": "claude-haiku-5-5",
+   "config": "search + get_fact + calc, <= 6 steps, agent-v2, frozen retrieval",
+   "decision": "KEPT: headline config (best dev accuracy)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.6733,
+    "numeric_accuracy": 0.8269,
+    "n_numeric": 52,
+    "recall_at_10": 0.64,
+    "abstained": 5
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.6667,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.6533,
+    "abstained": 2
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.68,
+    "numeric_accuracy": 0.8077,
+    "n_numeric": 26,
+    "recall_at_10": 0.6267,
+    "abstained": 3
+   },
+   "cost_per_question_usd": 0.001516,
+   "median_latency_s": 4.7,
+   "numeric_tool_call_rate": 1.0,
+   "model_computed_numeric": 0,
+   "source": "results/w5-agent-loop.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w5-agent-loop-v3.jsonl",
+    "judgments": "data/runs/rag/w5-agent-loop-v3.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 54,
+     "accuracy": 0.72,
+     "numeric_accuracy": 1.0
+    },
+    "test": {
+     "n": 75,
+     "correct": 55,
+     "accuracy": 0.7333,
+     "numeric_accuracy": 0.9615
+    },
+    "all": {
+     "n": 150,
+     "correct": 109,
+     "accuracy": 0.7267,
+     "numeric_accuracy": 0.9808
+    }
+   }
+  },
+  {
+   "id": "w8-agent-newret",
+   "stage": "agent loop, new retrieval",
+   "model": "claude-haiku-5-5",
+   "config": "agent loop with --recall-config ens-mq100-route-div1 (multi-query pool 100, statement routing, bge-base+jina z-score ensemble rerank, one chunk per page), k=10",
+   "decision": "dropped for the headline: dev .640 < .667 (test .747 > .680)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.6933,
+    "numeric_accuracy": 0.8077,
+    "n_numeric": 52,
+    "recall_at_10": 0.76,
+    "abstained": 5
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.64,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.7933,
+    "abstained": 2
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.7467,
+    "numeric_accuracy": 0.7692,
+    "n_numeric": 26,
+    "recall_at_10": 0.7267,
+    "abstained": 3
+   },
+   "cost_per_question_usd": 0.001584,
+   "median_latency_s": 4.8,
+   "numeric_tool_call_rate": 1.0,
+   "model_computed_numeric": 0,
+   "source": "data/runs/w8-rescore/agent-newret-haiku.json",
+   "splits_from": "data/runs/w8-rescore/agent-newret-haiku.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/w8-agent-newret-haiku.jsonl",
+    "judgments": "data/runs/w8-agent-newret-haiku.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 51,
+     "accuracy": 0.68,
+     "numeric_accuracy": 0.9615
+    },
+    "test": {
+     "n": 75,
+     "correct": 60,
+     "accuracy": 0.8,
+     "numeric_accuracy": 0.9231
+    },
+    "all": {
+     "n": 150,
+     "correct": 111,
+     "accuracy": 0.74,
+     "numeric_accuracy": 0.9423
+    }
+   }
+  },
+  {
+   "id": "w8-agent-newret-k20",
+   "stage": "agent loop, new retrieval, k=20 (dev only)",
+   "model": "claude-haiku-5-5",
+   "config": "as w8-agent-newret with --k-chunks 20 (initial retrieval and each search)",
+   "decision": "dropped: dev .613",
+   "dev": {
+    "n": 75,
+    "accuracy": 0.6133,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.7933,
+    "abstained": 1
+   },
+   "test": null,
+   "all": null,
+   "cost_per_question_usd": 0.002438,
+   "median_latency_s": 4.693866099929437,
+   "source": "data/runs/w8-rescore/agent-newret-k20-dev-haiku.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/w8-agent-newret-k20-dev-haiku.jsonl",
+    "judgments": "data/runs/w8-agent-newret-k20-dev-haiku.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 50,
+     "accuracy": 0.6667,
+     "numeric_accuracy": 1.0
+    }
+   }
+  },
+  {
+   "id": "w8-agent-newret-concise",
+   "stage": "agent loop, new retrieval, concise prompt (dev only)",
+   "model": "claude-haiku-5-5",
+   "config": "as w8-agent-newret with --concise (agent-v2-concise: direct answer, no unasked figures or hedging)",
+   "decision": "dropped: dev .640 (no change)",
+   "dev": {
+    "n": 75,
+    "accuracy": 0.64,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.7933,
+    "abstained": 3
+   },
+   "test": null,
+   "all": null,
+   "cost_per_question_usd": 0.001557,
+   "median_latency_s": 4.745670099975541,
+   "source": "data/runs/w8-rescore/agent-newret-concise-dev-haiku.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/w8-agent-newret-concise-dev-haiku.jsonl",
+    "judgments": "data/runs/w8-agent-newret-concise-dev-haiku.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 51,
+     "accuracy": 0.68,
+     "numeric_accuracy": 0.9615
+    }
+   }
+  },
+  {
+   "id": "w3-sonnet",
+   "stage": "Sonnet check 1: frozen retrieval, single pass",
+   "model": "claude-sonnet-5-5",
+   "config": "week 3 config, Sonnet 5.5",
+   "decision": "reference",
+   "all": {
+    "n": 150,
+    "accuracy": 0.4533,
+    "numeric_accuracy": 0.3654,
+    "n_numeric": 52,
+    "recall_at_10": 0.6133,
+    "abstained": 39
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.44,
+    "numeric_accuracy": 0.3462,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 21
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.4667,
+    "numeric_accuracy": 0.3846,
+    "n_numeric": 26,
+    "recall_at_10": 0.6133,
+    "abstained": 18
+   },
+   "cost_per_question_usd": 0.014908,
+   "median_latency_s": null,
+   "numeric_tool_call_rate": null,
+   "model_computed_numeric": null,
+   "source": "results/w3-sonnet-check.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/rag/w3-sonnet-check.jsonl",
+    "judgments": "data/runs/rag/w3-sonnet-check.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 37,
+     "accuracy": 0.4933,
+     "numeric_accuracy": 0.5
+    },
+    "test": {
+     "n": 75,
+     "correct": 36,
+     "accuracy": 0.48,
+     "numeric_accuracy": 0.4231
+    },
+    "all": {
+     "n": 150,
+     "correct": 73,
+     "accuracy": 0.4867,
+     "numeric_accuracy": 0.4615
+    }
+   }
+  },
+  {
+   "id": "w8-sonnet-newret",
+   "stage": "EXTRA ROW (not headline): Sonnet agent loop, new retrieval",
+   "model": "claude-sonnet-5-5",
+   "config": "agent loop agent-v2, --recall-config ens-mq100-route-div1, Sonnet 5.5; paired vs headline: 11 gained, 12 lost",
+   "decision": "extra row: all .700 vs headline .707 (dev .680 vs .667, test .720 vs .747)",
+   "all": {
+    "n": 150,
+    "accuracy": 0.7,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 52,
+    "recall_at_10": 0.76,
+    "abstained": 3
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.68,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.7933,
+    "abstained": 1
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.72,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.7267,
+    "abstained": 2
+   },
+   "cost_per_question_usd": 0.027639,
+   "median_latency_s": 5.37,
+   "numeric_tool_call_rate": 1.0,
+   "model_computed_numeric": 0,
+   "source": "results/w8-sonnet-newretrieval.json",
+   "rescore_inputs": {
+    "predictions": "data/runs/w8-sonnet-newret.jsonl",
+    "judgments": "data/runs/w8-sonnet-newret.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 55,
+     "accuracy": 0.7333,
+     "numeric_accuracy": 1.0
+    },
+    "test": {
+     "n": 75,
+     "correct": 57,
+     "accuracy": 0.76,
+     "numeric_accuracy": 0.9615
+    },
+    "all": {
+     "n": 150,
+     "correct": 112,
+     "accuracy": 0.7467,
+     "numeric_accuracy": 0.9808
+    }
+   }
+  },
+  {
+   "id": "headline",
+   "stage": "HEADLINE: Sonnet agent loop, frozen retrieval",
+   "model": "claude-sonnet-5-5",
+   "config": "agent loop agent-v2, frozen retrieval, Sonnet 5.5 (Sonnet check run 2, reused as the headline; not re-run)",
+   "decision": "headline",
+   "all": {
+    "n": 150,
+    "accuracy": 0.7067,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 52,
+    "recall_at_10": 0.6567,
+    "abstained": 4
+   },
+   "dev": {
+    "n": 75,
+    "accuracy": 0.6667,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.6533,
+    "abstained": 2
+   },
+   "test": {
+    "n": 75,
+    "accuracy": 0.7467,
+    "numeric_accuracy": 0.8462,
+    "n_numeric": 26,
+    "recall_at_10": 0.66,
+    "abstained": 2
+   },
+   "cost_per_question_usd": 0.027588,
+   "median_latency_s": 5.7,
+   "numeric_tool_call_rate": 1.0,
+   "model_computed_numeric": 0,
+   "source": "results/w8-headline.json",
+   "splits_from": "results/w5-sonnet-check.json (same predictions and judgments rescored with --split-file, $0; overall matches the source)",
+   "rescore_inputs": {
+    "predictions": "data/runs/w5-sonnet-check-fb.jsonl",
+    "judgments": "data/runs/w5-sonnet-check-fb.judgments.jsonl"
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 54,
+     "accuracy": 0.72,
+     "numeric_accuracy": 1.0
+    },
+    "test": {
+     "n": 75,
+     "correct": 59,
+     "accuracy": 0.7867,
+     "numeric_accuracy": 0.9615
+    },
+    "all": {
+     "n": 150,
+     "correct": 113,
+     "accuracy": 0.7533,
+     "numeric_accuracy": 0.9808
+    }
+   }
+  }
+ ],
+ "judge_noise": {
+  "note": "Same predictions re-judged twice more with fresh judgment caches (Haiku judge, prompt v2; no temperature is set, so the API default applies and the judge is not deterministic). Pass 1 = the original judgments. Counts are correct answers out of 150 (dev 75, test 75). Cost $0.04.",
+  "haiku_frozen": {
+   "predictions": {
+    "predictions": "data/runs/rag/w5-agent-loop-v3.jsonl",
+    "judgments": [
+     "data/runs/rag/w5-agent-loop-v3.judgments.jsonl",
+     "data/runs/w8-judgenoise/frozen-pass2.judgments.jsonl",
+     "data/runs/w8-judgenoise/frozen-pass3.judgments.jsonl"
+    ]
+   },
+   "passes": [
+    {
+     "all": 101,
+     "dev": 50,
+     "test": 51
+    },
+    {
+     "all": 101,
+     "dev": 50,
+     "test": 51
+    },
+    {
+     "all": 101,
+     "dev": 49,
+     "test": 52
+    }
+   ],
+   "pairwise": {
+    "1v2": {
+     "flips": 0,
+     "dev_flips": 0
+    },
+    "1v3": {
+     "flips": 2,
+     "dev_flips": 1
+    },
+    "2v3": {
+     "flips": 2,
+     "dev_flips": 1
+    }
+   },
+   "questions_flipping_in_any_pass": [
+    "financebench_id_01079",
+    "financebench_id_00382"
+   ]
+  },
+  "haiku_new_retrieval": {
+   "predictions": {
+    "predictions": "data/runs/w8-agent-newret-haiku.jsonl",
+    "judgments": [
+     "data/runs/w8-agent-newret-haiku.judgments.jsonl",
+     "data/runs/w8-judgenoise/new-pass2.judgments.jsonl",
+     "data/runs/w8-judgenoise/new-pass3.judgments.jsonl"
+    ]
+   },
+   "passes": [
+    {
+     "all": 104,
+     "dev": 48,
+     "test": 56
+    },
+    {
+     "all": 106,
+     "dev": 50,
+     "test": 56
+    },
+    {
+     "all": 105,
+     "dev": 49,
+     "test": 56
+    }
+   ],
+   "pairwise": {
+    "1v2": {
+     "flips": 2,
+     "dev_flips": 2
+    },
+    "1v3": {
+     "flips": 1,
+     "dev_flips": 1
+    },
+    "2v3": {
+     "flips": 1,
+     "dev_flips": 1
+    }
+   },
+   "questions_flipping_in_any_pass": [
+    "financebench_id_01484",
+    "financebench_id_01488"
+   ]
+  },
+  "reading": "Dev gap new minus frozen per judge pass: -2, 0, 0 questions. The 2-question dev difference used for the week 8 decision is within judge noise alone; the test gap (+5, +5, +4) is stable across passes."
+ },
+ "failure_breakdown_headline": {
+  "run": "results/w8-headline.json (Sonnet, frozen retrieval), 44 wrong of 150",
+  "method": "read by hand from data/runs/w5-sonnet-check-fb.jsonl answers, traces and judge reasons; one primary class per question (a page-level miss is assigned (a) only when the answer is wrong because the needed passage was missing, so (b)/(c) answers may also have R@10 0)",
+  "counts": {
+   "a_gold_page_not_retrieved": 7,
+   "b_evidence_retrieved_wrong_answer": 8,
+   "c_numeric_concept_or_definition": 13,
+   "d1_correct_rejected_numeric_precision": 7,
+   "d2_correct_rejected_by_judge": 5,
+   "e_refusal_or_budget_fallback": 4
+  },
+  "ids": {
+   "a_gold_page_not_retrieved": [
+    "financebench_id_01930",
+    "financebench_id_01107",
+    "financebench_id_00822",
+    "financebench_id_00651",
+    "financebench_id_01009",
+    "financebench_id_02416",
+    "financebench_id_00601"
+   ],
+   "b_evidence_retrieved_wrong_answer": [
+    "financebench_id_00499",
+    "financebench_id_01226",
+    "financebench_id_00807",
+    "financebench_id_00917",
+    "financebench_id_00790",
+    "financebench_id_01328",
+    "financebench_id_00283",
+    "financebench_id_02419"
+   ],
+   "c_numeric_concept_or_definition": [
+    "financebench_id_00540",
+    "financebench_id_00222",
+    "financebench_id_00460",
+    "financebench_id_00585",
+    "financebench_id_00005",
+    "financebench_id_00711",
+    "financebench_id_02119",
+    "financebench_id_01911",
+    "financebench_id_00080",
+    "financebench_id_00521",
+    "financebench_id_00216",
+    "financebench_id_00215",
+    "financebench_id_00566"
+   ],
+   "d1_correct_rejected_numeric_precision": [
+    "financebench_id_04672",
+    "financebench_id_05718",
+    "financebench_id_07661",
+    "financebench_id_04854",
+    "financebench_id_04171",
+    "financebench_id_03282",
+    "financebench_id_04980"
+   ],
+   "d2_correct_rejected_by_judge": [
+    "financebench_id_01865",
+    "financebench_id_00684",
+    "financebench_id_00494",
+    "financebench_id_00299",
+    "financebench_id_00382"
+   ],
+   "e_refusal_or_budget_fallback": [
+    "financebench_id_01079",
+    "financebench_id_00476",
+    "financebench_id_00669",
+    "financebench_id_00206"
+   ]
+  }
+ },
+ "gold_precision_sensitivity": {
+  "note": "NOT APPLIED to any row. FinanceBench writes integer-rounded golds with false precision (for example \"$4321.00\" for a figure of 4,321); the scorer reads the trailing zeros as precision, so $4,321.4M against \"$4321.00\" fails. Rescoring with trailing fraction zeros of 18 numeric golds treated as padding (no API calls):",
+  "changed_ids": [
+   "financebench_id_03029",
+   "financebench_id_04672",
+   "financebench_id_08286",
+   "financebench_id_03882",
+   "financebench_id_05718",
+   "financebench_id_04254",
+   "financebench_id_04417",
+   "financebench_id_07661",
+   "financebench_id_10285",
+   "financebench_id_04209",
+   "financebench_id_04854",
+   "financebench_id_03031",
+   "financebench_id_04171",
+   "financebench_id_04700",
+   "financebench_id_03282",
+   "financebench_id_03531",
+   "financebench_id_04980",
+   "financebench_id_03620"
+  ],
+  "runs": {
+   "sonnet_frozen": {
+    "as_scored_all": 0.7067,
+    "as_scored_all_numeric": 0.8462,
+    "as_scored_dev": 0.6667,
+    "as_scored_dev_numeric": 0.8462,
+    "as_scored_test": 0.7467,
+    "as_scored_test_numeric": 0.8462,
+    "gold_precision_all": 0.7533,
+    "gold_precision_all_numeric": 0.9808,
+    "gold_precision_dev": 0.72,
+    "gold_precision_dev_numeric": 1.0,
+    "gold_precision_test": 0.7867,
+    "gold_precision_test_numeric": 0.9615
+   },
+   "sonnet_new": {
+    "as_scored_all": 0.7,
+    "as_scored_all_numeric": 0.8462,
+    "as_scored_dev": 0.68,
+    "as_scored_dev_numeric": 0.8462,
+    "as_scored_test": 0.72,
+    "as_scored_test_numeric": 0.8462,
+    "gold_precision_all": 0.7467,
+    "gold_precision_all_numeric": 0.9808,
+    "gold_precision_dev": 0.7333,
+    "gold_precision_dev_numeric": 1.0,
+    "gold_precision_test": 0.76,
+    "gold_precision_test_numeric": 0.9615
+   },
+   "haiku_frozen": {
+    "as_scored_all": 0.6733,
+    "as_scored_all_numeric": 0.8269,
+    "as_scored_dev": 0.6667,
+    "as_scored_dev_numeric": 0.8462,
+    "as_scored_test": 0.68,
+    "as_scored_test_numeric": 0.8077,
+    "gold_precision_all": 0.7267,
+    "gold_precision_all_numeric": 0.9808,
+    "gold_precision_dev": 0.72,
+    "gold_precision_dev_numeric": 1.0,
+    "gold_precision_test": 0.7333,
+    "gold_precision_test_numeric": 0.9615
+   },
+   "haiku_new": {
+    "as_scored_all": 0.6933,
+    "as_scored_all_numeric": 0.8077,
+    "as_scored_dev": 0.64,
+    "as_scored_dev_numeric": 0.8462,
+    "as_scored_test": 0.7467,
+    "as_scored_test_numeric": 0.7692,
+    "gold_precision_all": 0.74,
+    "gold_precision_all_numeric": 0.9423,
+    "gold_precision_dev": 0.68,
+    "gold_precision_dev_numeric": 0.9615,
+    "gold_precision_test": 0.8,
+    "gold_precision_test_numeric": 0.9231
+   }
+  }
+ },
+ "round2_dev_tests": {
+  "note": "Week 8 round 2: Haiku 5.5 agent loop, frozen retrieval, 75 dev questions per variant, each judged twice (fresh caches). Baseline: frozen Haiku agent loop (data/runs/rag/w5-agent-loop-v3.jsonl) dev 50/75 (.667; 50, 50, 49 over three judge passes). Keep rule (operator): +3 or more over 50 in BOTH judge passes. Nothing met it; nothing was run on test, on Sonnet or on the golden set.",
+  "definitions_block": {
+   "prompt_version": "agent-v3 (run-agent --definitions; off by default)",
+   "source": "written from the 7 dev questions in class (c) of the headline failure breakdown (00460, 00585, 01911, 00080, 00521, 00216, 00215) plus dev 00807/00799/00601 for conventions; no test question read",
+   "rules_included": [
+    "fiscal year named by the calendar year it ends in",
+    "company-level totals are consolidated across segments/banners",
+    "capital intensity ratio = total assets / revenue",
+    "GAAP gross/operating margin over revenue, change in percentage points",
+    "current/quick ratio below 1.0 = liquidity not healthy (yes/no verdict)"
+   ],
+   "left_out": {
+    "quick ratio formula": "dev golds disagree: 00807 uses (current assets - inventory) / current liabilities; 00216 uses (cash + short-term investments + receivables) / current liabilities",
+    "working capital": "00080: the gold is not current assets minus current liabilities; no standard rule reproduces it",
+    "effective tax rate sign": "00585: the gold signs do not follow tax expense / pretax income",
+    "adjusted EBIT": "01911: the gold treats a company-specific adjusted EBIT as negative; not a general convention"
+   }
+  },
+  "step_budget": {
+   "finding": "In the Sonnet headline the 2 dev budget fallbacks (01079, 00669) hit the 100K token budget at step 5 while searching for more text (3 and 2 searches, distinct queries), not the step cap and not a failing get_fact loop. Haiku on the frozen dev run never fell back (73 answered, 2 abstained; max 6 steps once), so a higher cap can only change Haiku by noise.",
+   "flags": "--max-steps 10 --max-question-tokens 170000"
+  },
+  "variants": {
+   "definitions": {
+    "flags": "--definitions",
+    "run": "data/runs/w8r2-defs-dev-haiku.jsonl",
+    "cost_usd": 0.1226,
+    "per_question_usd": 0.00163,
+    "judge_pass_1": {
+     "dev_correct": 51,
+     "gained_vs_frozen": [
+      "00215",
+      "00521",
+      "00684",
+      "00685"
+     ],
+     "lost_vs_frozen": [
+      "00299",
+      "01079",
+      "05915"
+     ]
+    },
+    "judge_pass_2": {
+     "dev_correct": 50,
+     "gained_vs_frozen": [
+      "00215",
+      "00521",
+      "00684",
+      "00685"
+     ],
+     "lost_vs_frozen": [
+      "00299",
+      "00917",
+      "01079",
+      "05915"
+     ]
+    }
+   },
+   "step_cap_10": {
+    "flags": "--max-steps 10 --max-question-tokens 170000",
+    "run": "data/runs/w8r2-steps10-dev-haiku.jsonl",
+    "cost_usd": 0.1227,
+    "per_question_usd": 0.00164,
+    "judge_pass_1": {
+     "dev_correct": 47,
+     "gained_vs_frozen": [
+      "00684"
+     ],
+     "lost_vs_frozen": [
+      "00299",
+      "01079",
+      "01163",
+      "05915"
+     ]
+    },
+    "judge_pass_2": {
+     "dev_correct": 47,
+     "gained_vs_frozen": [
+      "00684"
+     ],
+     "lost_vs_frozen": [
+      "00299",
+      "01079",
+      "01163",
+      "05915"
+     ]
+    }
+   },
+   "both": {
+    "flags": "--definitions --max-steps 10 --max-question-tokens 170000",
+    "run": "data/runs/w8r2-both-dev-haiku.jsonl",
+    "cost_usd": 0.125,
+    "per_question_usd": 0.00167,
+    "judge_pass_1": {
+     "dev_correct": 53,
+     "gained_vs_frozen": [
+      "00215",
+      "00521",
+      "00606",
+      "00684",
+      "00685"
+     ],
+     "lost_vs_frozen": [
+      "00917",
+      "01079"
+     ]
+    },
+    "judge_pass_2": {
+     "dev_correct": 52,
+     "gained_vs_frozen": [
+      "00215",
+      "00521",
+      "00606",
+      "00684",
+      "00685"
+     ],
+     "lost_vs_frozen": [
+      "00917",
+      "01079",
+      "01163"
+     ]
+    }
+   }
+  },
+  "decision": "definitions 51/50: dropped; step cap 10: 47/47 dropped (Haiku never reached the old cap, so the -3 is answer-generation noise; it measures that noise at about +-3 per 75); both 53/52: +3 in pass 1 only, dropped under the rule. The definitions fixed 3 of the 7 class-(c) dev questions they were written from (baseline 1/7), which is in-sample, and lost others elsewhere."
+ },
+ "gold_padding_tolerant": {
+  "note": "Second column, not the headline. 'tolerant' = the same saved predictions and judgments re-scored with `fa-eval score --gold-padding tolerant` (trailing zeros after the decimal point of a numeric gold read as padding: \"$4321.00\" as \"$4321\"); judge verdicts unchanged. Computed by `python -m filings_analyst.eval.padding_rescore --write`, which first checks that the strict reading reproduces each row's recorded accuracy. $0, no model calls.",
+  "headline": {
+   "strict": {
+    "dev": {
+     "n": 75,
+     "correct": 50,
+     "accuracy": 0.6667,
+     "numeric_accuracy": 0.8462
+    },
+    "test": {
+     "n": 75,
+     "correct": 56,
+     "accuracy": 0.7467,
+     "numeric_accuracy": 0.8462
+    },
+    "all": {
+     "n": 150,
+     "correct": 106,
+     "accuracy": 0.7067,
+     "numeric_accuracy": 0.8462
+    }
+   },
+   "tolerant": {
+    "dev": {
+     "n": 75,
+     "correct": 54,
+     "accuracy": 0.72,
+     "numeric_accuracy": 1.0
+    },
+    "test": {
+     "n": 75,
+     "correct": 59,
+     "accuracy": 0.7867,
+     "numeric_accuracy": 0.9615
+    },
+    "all": {
+     "n": 150,
+     "correct": 113,
+     "accuracy": 0.7533,
+     "numeric_accuracy": 0.9808
+    }
+   }
+  },
+  "headline_ids_correct_only_under_tolerant": [
+   "financebench_id_03282",
+   "financebench_id_04171",
+   "financebench_id_04672",
+   "financebench_id_04854",
+   "financebench_id_04980",
+   "financebench_id_05718",
+   "financebench_id_07661"
+  ],
+  "headline_ids_correct_only_under_strict": []
+ }
+}
